@@ -16,3 +16,11 @@ def test_sobel_contract_and_no_mutation():
 def test_sobel_rejects_color():
     with pytest.raises(ValueError):
         detect_sobel(np.zeros((4, 4, 3), dtype=np.uint8))
+def test_sobel_finds_edge_in_correct_place():
+    image = np.zeros((32, 32), dtype=np.uint8)
+    image[:, 16:] = 255
+
+    edges = detect_sobel(image)["edges"]
+
+    columns = np.unique(np.nonzero(edges)[1])
+    assert columns.tolist() == [15, 16]
