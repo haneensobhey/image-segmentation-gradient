@@ -4,3 +4,4 @@ scipy>=1.12,<2
 matplotlib>=3.8,<4
 Pillow>=10,<13
 pytest>=8,<10
+customtkinter>=5.2,<6
