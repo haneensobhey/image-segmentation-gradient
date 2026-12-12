@@ -63,6 +63,9 @@ class ImageSegmentationApp:
         self.original_photo = None
         self.processed_photo = None
 
+        # Keep references to all displayed images
+        self.image_references = []
+
         self.option_var = tk.StringVar(value="Sobel")
         self.status_var = tk.StringVar(value="Ready")
 
@@ -681,6 +684,8 @@ class ImageSegmentationApp:
             size=pil_image.size
         )
 
+        self.image_references.append(photo)
+
         target.configure(
             image=photo,
             text=""
@@ -726,8 +731,7 @@ class ImageSegmentationApp:
                 image=None,
                 text="Your processed image will appear here"
             )
-            self.processed_photo = None
-
+           
             self.status_var.set(
                 f"Loaded: {Path(path).name}"
             )
